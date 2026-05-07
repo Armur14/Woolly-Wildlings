@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Woolly Wildlings | Needle Felted Wonders</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <section class="hero-section">
+        <nav class="main-nav">
+            <a href="#shop">Shop</a>
+            <a href="#about">About</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#commissions" class="btn-main nav-btn">Commission</a>
+        </nav>
+    </section>
+
+    <main>
+        <section id="about" class="about-section">
+            <div class="container two-col">
+                <div class="col-image">
+                    <img src="lauren.jpg" alt="Artist" class="circular-image">
+                </div>
+                <div class="col-text">
+                    <h2>A Note from the Meadow</h2>
+                    <blockquote class="slogan-text">
+                        "Whimsical Needle Felted Wonders from the South Coast"
+                    </blockquote>
+                    <p>Hi! I'm Lauren. I create handmade accessories and home decor pieces for you and your little ones! I live between the sea and countryside on the South coast of England, to which I owe a lot of my inspiration. I fell in love with creating decor items during lockdown and my creative flow has grown over the years, allowing me to create beautiful bespoke baby mobiles, garlands and felted animals for you to enjoy. Please feel free to message me with any questions or if you have a commission piece in mind... those are my favorite!</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="shop" class="product-showcase">
+            <div class="container">
+                <div class="filter-bar" id="filter-bar">
+                    <button class="filter-btn active" data-filter="All">All</button>
+                    <button class="filter-btn" data-filter="Mobiles">Mobiles</button>
+                    <button class="filter-btn" data-filter="Garlands">Garlands</button>
+                    <button class="filter-btn" data-filter="Animals">Animals</button>
+                    <button class="filter-btn" data-filter="Seasonal">Seasonal</button>
+                </div>
+                
+                <div class="shop-grid" id="shop-container"></div>
+            </div>
+        </section>
+
+        <section id="reviews" class="reviews-section">
+            <div class="container">
+                <h2 class="section-title">The Flock Says</h2>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="stars">★ ★ ★ ★ ★</div>
+                        <p class="review-text">"The Peter Rabbit baby mobile is incredible, they're clearly made with such care and attention... worth every penny."</p>
+                        <p class="review-author">- William</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="stars">★ ★ ★ ★ ★</div>
+                        <p class="review-text">"The best thing I have ever received through the post! Fantastic communication."</p>
+                        <p class="review-author">- Katie</p>
+                    </div>
+                    <div class="review-card">
+    <div class="stars">★ ★ ★ ★ ★</div>
+    <p class="review-text">"The mobile is precious. Very well made and exactly as asked for! Lauren was great to work with on all aspects!!"</p>
+    <p class="review-author">- Cathy</p>
+</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="commissions" class="commissions-section">
+            <div class="container">
+                <div class="commissions-card">
+                    <h2 class="section-title">Bespoke Commissions</h2>
+                    <p class="commissions-desc">Have a special idea in mind? I love creating one-of-a-kind treasures. From nursery mobiles to pet portraits, get in touch to start a bespoke piece just for you.</p>
+                    <a href="https://wa.me/44XXXXXXXXXX?text=Hi!%20I'm%20interested%20in%20Wooly%20Wildlings." 
+   target="_blank" 
+   class="contact-btn">
+   Contact Me
+</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <a href="mailto:hello@woollywildlings.co.uk" class="footer-email">hello@woollywildlings.co.uk</a>
+            <div class="footer-links">
+                <a href="https://instagram.com/woollywildlings" target="_blank" class="footer-social">Instagram: @woollywildlings</a>
+                <span class="footer-copy">Handmade with love on the South Coast</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script>
+        const shopContainer = document.getElementById('shop-container');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        let itemsToShow = 9; 
+
+        function displayProducts(filter = 'All', showAll = false) {
+            if (!shopContainer) return;
+            shopContainer.innerHTML = '';
+            
+            // Filter products based on selected category
+            const filteredProducts = (filter === 'All') 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            // Determine how many to show (teaser of 9 or the whole list)
+            const productsToDisplay = showAll ? filteredProducts : filteredProducts.slice(0, itemsToShow);
+
+            productsToDisplay.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-img-container">
+                        <img src="prod-${product.slug}.jpg" alt="${product.title}" onerror="this.src='lauren.jpg'">
+                    </div>
+                    <div class="product-details">
+                        <h3>${product.title}</h3>
+                        <p class="price">${product.hasPlus ? 'From ' : ''}£${product.price.toFixed(2)}</p>
+                        <a href="product.html?id=${product.slug}" class="view-btn">View Details</a>
+                    </div>
+                `;
+                shopContainer.appendChild(card);
+            });
+
+            // Handle the "Show All" Button
+            const existingBtn = document.getElementById('load-more-container');
+            if (existingBtn) existingBtn.remove();
+
+            if (!showAll && filteredProducts.length > itemsToShow) {
+                const btnContainer = document.createElement('div');
+                btnContainer.id = 'load-more-container';
+                btnContainer.style.textAlign = 'center';
+                btnContainer.style.width = '100%';
+                btnContainer.style.gridColumn = '1 / -1'; 
+                btnContainer.innerHTML = `
+                    <button id="load-more-btn" class="view-btn" style="margin: 40px auto; padding: 15px 40px; cursor: pointer; border: none;">
+                        Show All ${filteredProducts.length} Products
+                    </button>
+                `;
+                shopContainer.appendChild(btnContainer);
+                document.getElementById('load-more-btn').onclick = () => displayProducts(filter, true);
+            }
+        }
+
+        // Setup filter buttons
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                displayProducts(btn.getAttribute('data-filter'));
+            });
+        });
+
+        // Start the shop when the page loads
+        window.addEventListener('load', () => {
+            if (typeof products !== 'undefined') {
+                displayProducts();
+            } else {
+                shopContainer.innerHTML = "<p style='grid-column: 1/-1; text-align:center;'>Waiting for products to load...</p>";
+            }
+        });
+    </script>
+</body>
+</html>

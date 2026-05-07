@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Woolly Wildlings</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="main-nav" style="background: white; padding: 20px; position: static;">
+        <a href="index.html" style="color: #7C7B76; text-decoration: none;">← Back to Shop</a>
+    </nav>
+
+    <main class="container" style="padding-top: 50px;">
+        <div class="product-display" style="display: flex; gap: 50px; flex-wrap: wrap;">
+            
+            <div style="flex: 1; min-width: 300px;">
+                <img id="p-image" src="" alt="Product Image" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+            </div>
+
+            <div style="flex: 1; min-width: 300px;">
+                <h1 id="p-title" style="font-family: 'Playfair Display', serif; color: #7C7B76; margin-bottom: 10px;">Loading...</h1>
+                <p id="p-category" style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; color: #bbb; margin-bottom: 20px;"></p>
+                <h2 id="p-price" style="font-family: 'Lora', serif; color: #333; margin-bottom: 5px;"></h2>
+                <p id="p-postage" style="color: #F9B3C1; font-weight: 500; margin-bottom: 30px;"></p>
+                
+                <div style="line-height: 1.6; color: #666; margin-bottom: 40px;">
+                    <p id="p-desc">Handmade with love on the South Coast. Each piece is uniquely needle-felted using 100% natural wool.</p>
+                </div>
+
+                <a id="p-buy" href="#" class="btn-main" style="display: inline-block; padding: 15px 40px; background: #7C7B76; color: white; text-decoration: none; border-radius: 50px;">Buy Now</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="products.js"></script>
+    <script>
+        // 1. Get the ID from the URL (e.g., ?id=santa-sheep)
+        const params = new URLSearchParams(window.location.search);
+        const productId = params.get('id');
+
+        // 2. Find that specific product in your products.js list
+        const item = products.find(p => p.slug === productId);
+
+        if (item) {
+            // 3. Inject the data into the page
+            document.getElementById('p-title').innerText = item.title;
+            document.getElementById('p-category').innerText = item.category;
+            document.getElementById('p-price').innerText = (item.hasPlus ? 'From £' : '£') + item.price.toFixed(2);
+            document.getElementById('p-postage').innerText = '+ £' + item.postage.toFixed(2) + ' Postage';
+            document.getElementById('p-image').src = 'prod-' + item.slug + '.jpg';
+            document.title = item.title + " | Woolly Wildlings";
+            
+            // Set the email link so it's ready for that specific product
+            document.getElementById('p-enquiry').href = `mailto:hello@woollywildlings.co.uk?subject=Inquiry about ${item.title}`;
+        } else {
+            // If the ID is wrong or missing
+            document.querySelector('main').innerHTML = "<h1>Oops! Product not found.</h1><a href='index.html'>Back to Shop</a>";
+        }
+    </script>
+</body>
+</html>
