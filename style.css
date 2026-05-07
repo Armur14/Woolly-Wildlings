@@ -582,3 +582,31 @@ section {
         padding: 0 10px;
     }
 }
+/* The Modern Contact Button */
+.contact-btn {
+    display: inline-block;
+    background-color: #6B705C; /* A soft, earthy olive green (change this to your brand green) */
+    color: #ffffff !important; /* Forces text to be white */
+    padding: 15px 35px;
+    border-radius: 50px; /* Makes it pill-shaped and modern */
+    text-decoration: none; /* Removes the old-school underline */
+    font-family: 'Lora', serif; /* Matches your body font */
+    font-weight: 500;
+    transition: all 0.3s ease; /* Makes the hover effect smooth */
+    border: 2px solid transparent;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Adds a subtle depth */
+    margin-top: 20px;
+}
+
+/* Hover Effect - Makes it feel interactive */
+.contact-btn:hover {
+    background-color: #A5A58D; /* Lightens slightly when hovered */
+    transform: translateY(-3px); /* Lifts the button slightly */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    color: #ffffff !important;
+}
+
+/* Active Effect - When clicked */
+.contact-btn:active {
+    transform: translateY(-1px);
+}
